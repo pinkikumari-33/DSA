@@ -1,9 +1,9 @@
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
-        int n = nums.size();
+       int n = nums.size();
 
-        if(n == 1) return;
+       if(n == 0) return;
 
         int i = 0;
         int j = 0;
@@ -15,7 +15,6 @@ public:
 
             if(j < n) {
                 swap(nums[i],nums[j]);
-            
                 i++;
                 j++;
             }
