@@ -1,21 +1,23 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        int s_length = s.length();
-        int t_length = t.length();
+        vector<int> count1(26,0);
+        vector<int> count2(26,0);
 
-        if(s_length != t_length) return false;
+        int n1= s.size();
+        int n2= t.size();
 
-        map<char,int> map_s;
-        map<char,int> map_t;
-
-        for(int i = 0; i < s.length(); i++){
-            map_s[s[i]]++;
-            map_t[t[i]]++;
+        for(int i = 0; i < n1; i++) {
+            count1[s[i] - 'a']++;
         }
 
-        for(auto it : map_s){
-            if(map_t[it.first] != it.second) return false;
+        for(int i = 0; i < n2; i++) {
+            count2[t[i] - 'a']++;
+        }
+
+
+        for(int i = 0; i < 26; i++) {
+            if(count1[i] != count2[i]) return false;
         }
 
         return true;
